@@ -22,9 +22,9 @@ Call the project.import() function to read in the data:
 `Project_name <- project.import(exportpath = "your_file_location.txt", raw = T, GSnorm = T)`
 
 This function has only a few parameters:
-* 'exportpath' is the location of the GS export file. An example export is included in the PolySNPclust repository in the data folder named 'wheat_demo.txt'. This data is from a population of 241 wheat accessions that were tested with the [90k iSelect SNP chip](http://onlinelibrary.wiley.com/doi/10.1111/pbi.12183/abstract). To keep computational time down, only a subset of markers are included in the demo data.
-* 'raw' is a T/F indicator whether the raw intensity data was included in the GS export (default = T)
-* 'GSnorm' is another T/F indicator whether GS transformed/normalized theta and r values were included in the GS export (default = T)
+* `exportpath` is the location of the GS export file. An example export is included in the PolySNPclust repository in the data folder named 'wheat_demo.txt'. This data is from a population of 241 wheat accessions that were tested with the [90k iSelect SNP chip](http://onlinelibrary.wiley.com/doi/10.1111/pbi.12183/abstract). To keep computational time down, only a subset of markers are included in the demo data.
+* `raw` is a T/F indicator whether the raw intensity data was included in the GS export (default = T)
+* `GSnorm` is another T/F indicator whether GS transformed/normalized theta and r values were included in the GS export (default = T)
 **Your export file must contain at least one of the data types or the import function will fail.**
 
 Depending on what columns you filtered out, your GS export may contain a lot of unnecessary variables. The import function reads only relevant columns and stores them in a data structure. The object returned is a project list that contains your GS data, a marker object for every marker, and a genotype object. The marker and genotype objects will be empty at first.
@@ -37,19 +37,19 @@ The cluster function is also easy to use:
 `Project_name <- project.cluster(Project_name)`
 
 This function only requires a single parameter, but has several additional options:
-* 'project' is the project name you specified when importing your data
+* `project` is the project name you specified when importing your data
 
 OPTIONAL PARAMETERS
-* 'marker_indices' is the indices of the markers you want to cluster. By default, the function will cluster all markers that aren't flagged as bad. If you only want to cluster specific markers (Like a list MSVs that failed in GenomeStudio), you can specify the index positions on the chip.
+* `marker_indices` is the indices of the markers you want to cluster. By default, the function will cluster all markers that aren't flagged as bad. If you only want to cluster specific markers (Like a list MSVs that failed in GenomeStudio), you can specify the index positions on the chip.
 
-* 'data.type' is a string indicator of what data to use for clustering (default: data.type = 'raw.scaled'). Here are the current options:
-     *'raw.scaled' This is the raw X,Y signal intensities scaled and centered according to the converted R intensity value. To learn more about how this is currently implemented see the scale.raw.data.R function included in the package files.
-     * 'raw' This will use the unaltered X,Y intensities.
-     * 'GS.norm' This will use the normalized theta and R values determined by GenomeStudio prior to importing your data.
-     * 'GS.trans' This will use the normalized values, but will further transform the theta value using an arcsin function to better equalize the cluster variance at extreme values near 0 and 1. To learn how this might help improve your data, read this paper where it is described more in depth: [fitTetra paper](https://www.wur.nl/en/Publication-details.htm?publicationId=publication-way-343039303832).
-* 'iteration' How many times to cluster a marker (default: iteration = 5). Increasing this will result in more stable clustering results, but will increase computational time. Unless you are concerned about your cluster results, it is recommended to use the default.
-* 'model.list' This specifies which families of Gaussian mixture model families to use from the Rmixmod package. Best left alone for now, but will allow for better optimized models in the future.
-* 'clust.num' This value is very important. It sets the maximum number of clusters to test for (default: clust.num = 8). Increasing it will allow for more complex cluster models with higher numbers of clusters, but will increase computational time.
+* `data.type` is a string indicator of what data to use for clustering (default: data.type = 'raw.scaled'). Here are the current options:
+     *`'raw.scaled'` This is the raw X,Y signal intensities scaled and centered according to the converted R intensity value. To learn more about how this is currently implemented see the scale.raw.data.R function included in the package files.
+     * `'raw'` This will use the unaltered X,Y intensities.
+     * `'GS.norm'` This will use the normalized theta and R values determined by GenomeStudio prior to importing your data.
+     * `'GS.trans'` This will use the normalized values, but will further transform the theta value using an arcsin function to better equalize the cluster variance at extreme values near 0 and 1. To learn how this might help improve your data, read this paper where it is described more in depth: [fitTetra paper](https://www.wur.nl/en/Publication-details.htm?publicationId=publication-way-343039303832).
+* `'iteration'` How many times to cluster a marker (default: iteration = 5). Increasing this will result in more stable clustering results, but will increase computational time. Unless you are concerned about your cluster results, it is recommended to use the default.
+* `'model.list'` This specifies which families of Gaussian mixture model families to use from the Rmixmod package. Best left alone for now, but will allow for better optimized models in the future.
+* `'clust.num'` This value is very important. It sets the maximum number of clusters to test for (default: clust.num = 8). Increasing it will allow for more complex cluster models with higher numbers of clusters, but will increase computational time.
 
 
 
