@@ -18,6 +18,7 @@ Open Rstudio/R and load the PolySNPclust package
 
 
 Call the project.import() function to read in the data
+
 `Project_name <- project.import(exportpath = "your_file_location.txt", raw = T, GSnorm = T)`
 
 This function has only a few parameters:
