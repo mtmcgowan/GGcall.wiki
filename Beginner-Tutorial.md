@@ -22,14 +22,14 @@ Call the project.import() function to read in the data
 
 This function has only a few parameters:
 * 'exportpath' is the location of the GS export file. An example export is included in the PolySNPclust repository in the data folder named 'wheat_demo.txt'. This data is from a population of 241 wheat accessions that were tested with the [90k iSelect SNP chip](http://onlinelibrary.wiley.com/doi/10.1111/pbi.12183/abstract). To keep computational time down, only a subset of markers are included in the demo data.
-* 'raw' is a logical indicator whether the raw intensity data was included in the GS export (default = T)
-* 'GSnorm' is another logical indicator whether GS transformed/normalized theta and r values were included in the GS export (default = T)
+* 'raw' is a T/F indicator whether the raw intensity data was included in the GS export (default = T)
+* 'GSnorm' is another T/F indicator whether GS transformed/normalized theta and r values were included in the GS export (default = T)
 **Your export file must contain at least one of the data types or the import function will fail.**
 
 Depending on what columns you filtered out, your GS export may contain a lot of unnecessary variables. The import function reads only relevant columns and stores them in a data structure. The object returned is a project list that contains your GS data, a marker object for every marker, and a genotype object. The marker and genotype objects will be empty at first.
 
 ## 3. Clustering the data
-The next step is to actually cluster the data. To do this, the R package Rmixmod is automatically used to cluster signal variables in the SNP chip data. Depending on your data, it may be better to cluster either the raw or the theta/r values (some chips require the normalization step to adjust for spoting variance on the chip, but sometimes this normalization can cause more problems than improvements...). Because this process is considerably time intensive, clustering is sped up by using parallel processing on multiple cores. After the command is entered, multiple threads are started on each core. As each core finishes clustering a marker, the R terminal will update a progress bar. If you are clustering a large number of markers (>10k chip), I recommend you use a machine with a large amount of RAM. There are plans to implement strategies to mitigate this memory requirement, but until then, more is better.
+The next step is to actually cluster the data. To do this, the R package Rmixmod is automatically used to cluster signal variables in the SNP chip data. Depending on your data, it may be better to cluster either the raw or the theta/r values (some chips greatly benefit from the normalization step to adjust for spotting variance on the chip, but sometimes this can cause more problems than improvements...). Because clustering is considerably time intensive, clustering is sped up by using parallel processing on multiple cores. After the command is entered, multiple threads are started on each core. As each core finishes clustering a marker, the R terminal will update a progress bar. If you are clustering a large number of markers (>10k chip), I recommend you use a machine with a large amount of RAM. There are plans to implement strategies to mitigate this memory requirement, but until then, more is better.
 
 The cluster function is also easy to use:
 `Project_name <- project.cluster(Project_name, marker_indices = NULL, data.type = 'raw.scaled', clust.num = 7)`
