@@ -32,19 +32,22 @@ Depending on what columns you filtered out, your GS export may contain a lot of 
 The next step is to actually cluster the data. To do this, the R package Rmixmod is automatically used to cluster signal variables in the SNP chip data. Depending on your data, it may be better to cluster either the raw or the theta/r values (some chips greatly benefit from the normalization step to adjust for spotting variance on the chip, but sometimes this can cause more problems than improvements...). Because clustering is considerably time intensive, clustering is sped up by using parallel processing on multiple cores. After the command is entered, multiple threads are started on each core. As each core finishes clustering a marker, the R terminal will update a progress bar. If you are clustering a large number of markers (>10k chip), I recommend you use a machine with a large amount of RAM. There are plans to implement strategies to mitigate this memory requirement, but until then, more is better.
 
 The cluster function is also easy to use:
-`Project_name <- project.cluster(Project_name, marker_indices = NULL, data.type = 'raw.scaled', clust.num = 7)`
+`Project_name <- project.cluster(Project_name)`
 
-This function has a more parameters than the import function, but they are still simple to use:
+This function only requires a single parameter, but has several additional options:
 * 'project' is the project name you specified when importing your data
+
+OPTIONAL PARAMETERS
 * 'marker_indices' is the indices of the markers you want to cluster. By default, the function will cluster all markers that aren't flagged as bad. If you only want to cluster specific markers (Like a list MSVs that failed in GenomeStudio), you can specify the index positions on the chip.
-* 'data.type' is a string indicator of what data to use for clustering. By default, the scaled raw data will be used. Here are the current options:
+
+* 'data.type' is a string indicator of what data to use for clustering (default: data.type = 'raw.scaled'). Here are the current options:
      *'raw.scaled' This is the raw X,Y signal intensities scaled and centered according to the converted R intensity value. To learn more about how this is currently implemented see the scale.raw.data.R function included in the package files.
      * 'raw' This will use the unaltered X,Y intensities.
      * 'GS.norm' This will use the normalized theta and R values determined by GenomeStudio prior to importing your data.
      * 'GS.trans' This will use the normalized values, but will further transform the theta value using an arcsin function to better equalize the cluster variance at extreme values near 0 and 1. To learn how this might help improve your data, read this paper where it is described more in depth: [fitTetra paper](https://www.wur.nl/en/Publication-details.htm?publicationId=publication-way-343039303832).
-* 'iteration' How many times to cluster a marker. Increasing this will result in more stable clustering results, but will increase computational time. Unless you are concerned about your cluster results, it is recommended to use the default.(default = 5)
+* 'iteration' How many times to cluster a marker (default: iteration = 5). Increasing this will result in more stable clustering results, but will increase computational time. Unless you are concerned about your cluster results, it is recommended to use the default.
 * 'model.list' This specifies which families of Gaussian mixture model families to use from the Rmixmod package. Best left alone for now, but will allow for better optimized models in the future.
-* 'clust.num' This value is very important. It sets the maximum number of clusters to test for. Increasing it will allow for more complex cluster models with higher numbers of clusters, but will increase computational time. (default = 8)
+* 'clust.num' This value is very important. It sets the maximum number of clusters to test for (default: clust.num = 8). Increasing it will allow for more complex cluster models with higher numbers of clusters, but will increase computational time.
 
 
 
