@@ -36,12 +36,15 @@ The cluster function is also easy to use:
 
 This function has a more parameters than the import function, but they are still simple to use:
 * 'project' is the project name you specified when importing your data
-* 'marker_indices' is the indices of the markers you want to cluster. By default, the function will cluster all markers that aren't flagged as bad.
+* 'marker_indices' is the indices of the markers you want to cluster. By default, the function will cluster all markers that aren't flagged as bad. If you only want to cluster specific markers (Like a list MSVs that failed in GenomeStudio), you can specify the index positions on the chip.
 * 'data.type' is a string indicator of what data to use for clustering. By default, the scaled raw data will be used. Here are the current options:
      *'raw.scaled' This is the raw X,Y signal intensities scaled and centered according to the converted R intensity value. To learn more about how this is currently implemented see the scale.raw.data.R function included in the package files.
      * 'raw' This will use the unaltered X,Y intensities.
      * 'GS.norm' This will use the normalized theta and R values determined by GenomeStudio prior to importing your data.
      * 'GS.trans' This will use the normalized values, but will further transform the theta value using an arcsin function to better equalize the cluster variance at extreme values near 0 and 1. To learn how this might help improve your data, read this paper where it is described more in depth: [fitTetra paper](https://www.wur.nl/en/Publication-details.htm?publicationId=publication-way-343039303832).
+* 'iteration' How many times to cluster a marker. Increasing this will result in more stable clustering results, but will increase computational time. Unless you are concerned about your cluster results, it is recommended to use the default.(default = 5)
+* 'model.list' This specifies which families of Gaussian mixture model families to use from the Rmixmod package. Best left alone for now, but will allow for better optimized models in the future.
+* 'clust.num' This value is very important. It sets the maximum number of clusters to test for. Increasing it will allow for more complex cluster models with higher numbers of clusters, but will increase computational time. (default = 8)
 
 
 
