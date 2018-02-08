@@ -38,8 +38,8 @@ This is done with a filtering function.
 * `project` This is the name you assigned to your project
 * `missrate` This is the cutoff for a proportion of missing data (default: missrate = 0.2). Any marker above this threshold will not be clustered.
 * `type` This indicates which data will be used for clustering.
-     *`'raw'` Indicates that the raw or scaled raw data will be used.
-     *`'GSnorm'` Indicates that the GS normalized or arcsine transformed GS data will be used.
+     * `'raw'` Indicates that the raw or scaled raw data will be used.
+     * `'GSnorm'` Indicates that the GS normalized or arcsine transformed GS data will be used.
 
 ## 4. Clustering the data
 The next step is to actually cluster the data. To do this, the R package Rmixmod is automatically used to cluster signal variables in the SNP chip data. Depending on your data, it may be better to cluster either the raw or the theta/r values (some chips greatly benefit from the normalization step to adjust for spotting variance on the chip, but sometimes this can cause more problems than improvements...). Because clustering is considerably time intensive, clustering is sped up by using parallel processing on multiple cores. After the command is entered, multiple threads are started on each core. As each core finishes clustering a marker, the R terminal will update a progress bar. If you are clustering a large number of markers (>10k chip), I recommend you use a machine with a large amount of RAM. There are plans to implement strategies to mitigate this memory requirement, but until then, more is better.
