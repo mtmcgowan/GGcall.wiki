@@ -17,7 +17,7 @@ Open Rstudio/R and load the PolySNPclust package
 `library(PolySNPclust)`
 
 
-Call the project.import() function to read in the data
+Call the project.import() function to read in the data:
 
 `Project_name <- project.import(exportpath = "your_file_location.txt", raw = T, GSnorm = T)`
 
@@ -33,6 +33,7 @@ Depending on what columns you filtered out, your GS export may contain a lot of 
 The next step is to actually cluster the data. To do this, the R package Rmixmod is automatically used to cluster signal variables in the SNP chip data. Depending on your data, it may be better to cluster either the raw or the theta/r values (some chips greatly benefit from the normalization step to adjust for spotting variance on the chip, but sometimes this can cause more problems than improvements...). Because clustering is considerably time intensive, clustering is sped up by using parallel processing on multiple cores. After the command is entered, multiple threads are started on each core. As each core finishes clustering a marker, the R terminal will update a progress bar. If you are clustering a large number of markers (>10k chip), I recommend you use a machine with a large amount of RAM. There are plans to implement strategies to mitigate this memory requirement, but until then, more is better.
 
 The cluster function is also easy to use:
+
 `Project_name <- project.cluster(Project_name)`
 
 This function only requires a single parameter, but has several additional options:
