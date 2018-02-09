@@ -63,8 +63,8 @@ OPTIONAL PARAMETERS
 * `'model.list'` This specifies which families of Gaussian mixture model families to use from the Rmixmod package. Best left alone for now, but will allow for better optimized models in the future.
 * `'clust.num'` This value is very important. It sets the maximum number of clusters to test for (default: clust.num = 8). Increasing it will allow for more complex cluster models with higher numbers of clusters, but will increase computational time.
 
-## Calling Your Genotypes
-The final step is to use the cluster models to call your genotypes. The default method of calling markers is to output the cluster classifications as a numerical table with a row for each sample and a column for each marker. Because many markers will not be bi-allelic and the expected linear relationship between clusters cannot be easily determined, each marker is expanded into multiple columns with each column representing a single cluster coded as 0 or 1 depending on whether that sample was classified as being in that cluster. This is called indicator expansion and can be learned about [here](https://en.wikipedia.org/wiki/Dummy_variable_(statistics)). Genotypes will be stored in the `['genotypes']` attribute in your project.
+## 5 Calling Your Genotypes
+The final step is to use the cluster models to call your genotypes. The default method of calling markers is to output the cluster classifications as a numerical table with a row for each sample and a column for each marker. Because many markers will not be bi-allelic and the expected linear relationship between clusters cannot be easily determined, each marker is expanded into multiple columns with each column representing a single cluster coded as 0 or 1 depending on whether that sample was classified as being in that cluster. This is called indicator expansion and can be learned about [here](https://en.wikipedia.org/wiki/Dummy_variable_(statistics)). Genotypes will be stored in the `['genotypes']` attribute in your project. They will also be saved under a specified filename in a tab-delimited format compatible with many[GWAS or GS tools developed in the ZZlab group](http://zzlab.net/software/index.html).
 
 Here is the function:
 
@@ -74,7 +74,6 @@ PARAMETERS
 * `project` Again, this is the name of your project.
 * `call.type` This indicates how to call markers. Currently, only one method is available `cat.all`, which outputs dummy variables for each cluster. Further methods will be implemented in the future which can isolate just bi-allelic markers or null alleles.
 * `min.prop` This determines the minimum proportion of samples that need to be in a cluster to be output as a marker. Because outliers are implicitly classified as their own cluster, Gaussian mixture models often identify clusters that only contain a very small proportion of the population. This parameter functions similar to a minor allele frequency (MAF) cutpoint by determining the smallest expected number of individuals required to consider a marker valid.
-
 
 
 
