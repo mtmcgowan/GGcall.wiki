@@ -3,13 +3,9 @@ This page provides an introductory tutorial on how to use PolySNPclust to cluste
 ##  1. Exporting a GS (Genome Studio) project file
 First open your GS project file in Genome Studio. This file should have a .bsc extension and will be accompanied by a data folder.
 
-ADD PICTURE HERE
-
 Modify the columns being viewed to only include data that will be used for clustering. If you want to try using different transformations, be sure to include both the raw and the transformed/normalized data.
 
 Click the export button under the 'Full Data Table' tab to export the data as a tabular .txt file
-
-ADD PICTURE HERE
 
 ## 2. Reading in the GS export
 Open Rstudio/R and load the PolySNPclust package
