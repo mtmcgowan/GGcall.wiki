@@ -1,4 +1,4 @@
-This page provides an introductory tutorial on how to use PolySNPclust to cluster and call genotypes.
+This page provides an introductory tutorial on how to use GGcall to cluster and call genotypes.
 
 ##  1. Exporting a GS (Genome Studio) project file
 First open your GS project file in Genome Studio. This file should have a .bsc extension and will be accompanied by a data folder.
@@ -8,7 +8,7 @@ Modify the columns being viewed to only include data that will be used for clust
 Click the export button under the 'Full Data Table' tab to export the data as a tabular .txt file
 
 ## 2. Reading in the GS export
-Open Rstudio/R and load the PolySNPclust package
+Open Rstudio/R and load the GGcall package
 (If not already installed, see the [GGcall main page](https://github.com/mtmcgowan/GGcall) for installation instructions)
 `library(PolySNPclust)`
 
