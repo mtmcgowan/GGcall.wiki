@@ -51,6 +51,7 @@ OPTIONAL PARAMETERS
 * `marker_indices` is the indices of the markers you want to cluster. By default, the function will cluster all markers that aren't flagged as bad. If you only want to cluster specific markers (Like a list MSVs that failed in GenomeStudio), you can specify the index positions on the chip.
 
 * `data.type` is a string indicator of what data to use for clustering (default: data.type = 'raw.scaled'). Here are the current options:
+
      *`'raw.scaled'` This is the raw X,Y signal intensities scaled and centered according to the converted R intensity value. To learn more about how this is currently implemented see the scale.raw.data.R function included in the package files.
      * `'raw'` This will use the unaltered X,Y intensities.
      * `'GS.norm'` This will use the normalized theta and R values determined by GenomeStudio prior to importing your data.
